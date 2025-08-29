@@ -1,17 +1,17 @@
 <?php
 
 namespace App\Http\Requests;
-
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreRequest extends FormRequest
+class RegisterRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,10 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name'=>['required', 'string'],
+            'email'=>['required', 'string', 'unique:user'],
+            'phone'=>['required', 'string', 'max:11'],
+            'password'=>['required', 'string', 'confirmed',Password::default()]
         ];
     }
 }

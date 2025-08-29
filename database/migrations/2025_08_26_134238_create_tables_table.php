@@ -12,8 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tables', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
             $table->timestamps();
+            $table->integer('number');
+            $table->integer('seats');
+            $table->boolean('status')->default(false);
+
         });
     }
 
